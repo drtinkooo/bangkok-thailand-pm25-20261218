@@ -1,0 +1,66 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; font-family: "Segoe UI", "Noto Sans Thai", Tahoma, sans-serif; color: #263238; }
+body { display: flex; }
+
+#panel { width: 360px; max-width: 92vw; height: 100%; overflow-y: auto; background: #fff; border-right: 1px solid #e0e0e0; z-index: 1000; padding: 14px 16px 20px; flex: none; }
+#map { flex: 1; height: 100%; background: #cfe5f2; }
+
+h1 { margin: 0; font-size: 22px; line-height: 1.15; }
+h1 small { display: block; font-size: 12px; font-weight: 500; color: #78909c; margin-top: 2px; }
+.stamp { margin: 6px 0 12px; font-size: 12px; color: #546e7a; }
+h2 { font-size: 14px; margin: 14px 0 6px; }
+
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.card { background: #fff3e0; border: 1px solid #ffe0b2; border-radius: 10px; padding: 8px 6px; text-align: center; }
+.card b { display: block; font-size: 22px; color: #e65100; }
+.card span { font-size: 10.5px; color: #5d4037; line-height: 1.25; display: block; }
+
+.ctl { margin-top: 12px; display: grid; gap: 6px; }
+.seg { display: flex; border: 1px solid #cfd8dc; border-radius: 8px; overflow: hidden; }
+.seg button { flex: 1; border: 0; background: #f5f7f8; padding: 7px 4px; font: inherit; font-size: 12px; cursor: pointer; color: #455a64; }
+.seg button + button { border-left: 1px solid #cfd8dc; }
+.seg button.on { background: #ef6c00; color: #fff; font-weight: 600; }
+
+#legend { margin-top: 12px; font-size: 12px; }
+#legend .bar { height: 12px; border-radius: 6px; border: 1px solid #b0bec5; }
+#legend .ticks { display: flex; justify-content: space-between; color: #607d8b; font-size: 11px; margin-top: 2px; }
+#legend .row { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
+#legend .sw { width: 22px; height: 12px; border-radius: 3px; border: 1px solid rgba(0,0,0,.2); flex: none; }
+#legend .nodata { margin-top: 6px; color: #78909c; }
+
+.rank ol { list-style: none; margin: 0; padding: 0; }
+.rank li { display: flex; align-items: center; gap: 8px; padding: 5px 6px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+.rank li:hover, .rank li.hl { background: #fff3e0; }
+.rank .n { width: 22px; color: #90a4ae; text-align: right; font-size: 12px; }
+.rank .name { flex: 1; }
+.rank .name i { font-style: normal; color: #90a4ae; font-size: 11px; margin-left: 4px; }
+.rank .v { font-weight: 700; padding: 1px 8px; border-radius: 10px; color: #3e2723; min-width: 46px; text-align: center; }
+
+footer { margin-top: 16px; font-size: 11px; color: #607d8b; line-height: 1.45; border-top: 1px solid #eceff1; padding-top: 8px; }
+footer a { color: #1565c0; }
+
+.lbl { background: rgba(255,255,255,.92); border: 1px solid #bf360c; border-radius: 4px; color: #3e2723; font-weight: 600; font-size: 11px; padding: 1px 5px; box-shadow: none; }
+.lbl:before { display: none; }
+.lbl.top { background: #bf360c; color: #fff; }
+.dlbl { background: transparent; border: 0; box-shadow: none; color: #3e2723; font-size: 10px; font-weight: 600; text-shadow: 0 0 3px #fff, 0 0 3px #fff; padding: 0; }
+.dlbl:before { display: none; }
+
+.pop h3 { margin: 0 0 2px; font-size: 15px; }
+.pop .en { color: #78909c; font-size: 12px; margin-bottom: 6px; }
+.pop .big { font-size: 24px; font-weight: 700; }
+.pop .big small { font-size: 12px; font-weight: 400; color: #607d8b; }
+.pop .cls { display: inline-block; margin-top: 4px; padding: 1px 8px; border-radius: 10px; font-size: 12px; background: #ffb74d; color: #3e2723; }
+.pop .muted { color: #78909c; font-size: 12px; }
+
+.rk { background: #fff; border: 1.5px solid #bf360c; border-radius: 50%; width: 20px; height: 20px; padding: 0; margin: 0; display: flex; align-items: center; justify-content: center; color: #3e2723; font-size: 10.5px; font-weight: 700; box-shadow: none; line-height: 1; }
+.rk:before { display: none; }
+.rk.top { background: #bf360c; color: #fff; animation: pulse 1.8s ease-out infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(191,54,12,.6); } 100% { box-shadow: 0 0 0 12px rgba(191,54,12,0); } }
+
+#toggle { display: none; position: fixed; top: 10px; right: 10px; z-index: 1100; width: 40px; height: 40px; border-radius: 8px; border: 0; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.3); font-size: 20px; }
+
+@media (max-width: 760px) {
+  #panel { position: fixed; left: 0; top: 0; bottom: 0; transform: translateX(-100%); transition: transform .25s; box-shadow: 2px 0 12px rgba(0,0,0,.3); }
+  #panel.open { transform: none; }
+  #toggle { display: block; }
+}

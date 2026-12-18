@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PM2.5 Thailand – 18 Dec 2026 08:00 | แผนที่ฝุ่น PM2.5</title>
+  <link rel="stylesheet" href="lib/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside id="panel">
+    <header>
+      <h1>PM2.5 · ประเทศไทย<small>Thailand PM2.5 Web Map</small></h1>
+      <p class="stamp">18 ธ.ค. 2569 / 18 Dec 2026 · 08:00 ICT · GISTDA “เช็คฝุ่น”<br>Historical snapshot / ข้อมูลย้อนหลัง ไม่ใช่ข้อมูลสด</p>
+    </header>
+
+    <section class="cards">
+      <div class="card"><b>36</b><span>provinces reported orange<br>จังหวัดระดับสีส้มตามรายงาน</span></div>
+      <div class="card"><b>1 / 49</b><span>Bangkok red / orange<br>เขต กทม. สีแดง / สีส้ม</span></div>
+      <div class="card"><b id="maxVal">–</b><span id="maxLbl">highest</span></div>
+    </section>
+
+    <section class="ctl">
+      <div class="seg" id="levelSeg">
+        <button data-level="province" class="on">Provinces / จังหวัด</button>
+        <button data-level="district">Bangkok / เขต กทม.</button>
+      </div>
+      <div class="seg" id="modeSeg">
+        <button data-mode="ramp">Intensity / ความเข้ม</button>
+        <button data-mode="aqi" class="on">App class / ระดับ</button>
+      </div>
+    </section>
+
+    <section id="legend"></section>
+
+    <section class="rank">
+      <h2 id="rankTitle">Ranking</h2>
+      <ol id="rankList"></ol>
+    </section>
+
+    <footer>
+      <p><b>Data notes.</b> Historical values in µg/m³ are transcribed from the supplied screenshots: the 13 highest provinces and all 50 Bangkok districts. District values are hourly; the provincial averaging period is not specified in the screenshot. Grey means no value supplied, not clean air. The report states 36 provinces were orange; the screenshot separately shows Chon Buri in red.</p>
+      <p>The report's three-hour forecast says many areas may remain high; no location-specific forecast values were provided. Check current conditions before making health decisions.</p>
+      <p>Boundaries: <a href="https://github.com/chingchai/OpenGISData-Thailand" target="_blank" rel="noopener">OpenGISData-Thailand</a> (CC BY 4.0). Basemap © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Colours reproduce the categories shown in the screenshots, not a live AQI feed.</p>
+    </footer>
+  </aside>
+
+  <main id="map"></main>
+  <button id="toggle" aria-label="Toggle panel">☰</button>
+
+  <script src="lib/leaflet.js"></script>
+  <script src="data/pm25-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
